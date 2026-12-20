@@ -1,19 +1,38 @@
 {
   "info": {
-    "_postman_id": "c5606c55-0e2d-4e48-9488-736277dee614",
-    "name": "Test",
+    "_postman_id": "ef77f5ef-f682-4cd8-b2a1-e9260e0e96e5",
+    "name": "week 3",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "59154677",
-    "_collection_link": "https://go.postman.co/collection/59154677-c5606c55-0e2d-4e48-9488-736277dee614?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/59154677-ef77f5ef-f682-4cd8-b2a1-e9260e0e96e5?source=collection_link"
   },
   "item": [
     {
-      "name": "get item id",
+      "name": "register",
       "request": {
-        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_03hk}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"testhahahaha@smgslese.com\",\r\n    \"password\": \"cobake100kalinya\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": "http://localhost:3000/api/items/6",
+          "raw": "http://localhost:3000/api/auth/register",
           "protocol": "http",
           "host": [
             "localhost"
@@ -21,26 +40,94 @@
           "port": "3000",
           "path": [
             "api",
-            "items",
-            "6"
+            "auth",
+            "register"
           ]
         }
       },
       "response": []
     },
     {
-      "name": "input item",
+      "name": "login",
       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "image",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.data?.id) {",
+              "    pm.collectionVariables.set(\"itemId\", response.data.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [],
         "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"name\": \"Postman Test Item\",\r\n    \"location\": \"Library\",\r\n    \"email\": \"test@binus.ac.id\",\r\n    \"status\": \"LOST\",\r\n    \"description\": \"Testing POST request\",\r\n    \"categoryId\": 2\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "status",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "categoryId",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [
+                "/C:/Users/LENOVO/Pictures/Camera Roll/year 1/1.jpg"
+              ]
             }
-          }
+          ]
         },
         "url": {
           "raw": "http://localhost:3000/api/items",
@@ -58,13 +145,41 @@
       "response": []
     },
     {
-      "name": "update",
+      "name": "regis 2",
       "request": {
-        "method": "PUT",
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.token) {",
+              "    pm.collectionVariables.set(\"tokenUser2\", response.token);",
+              "}",
+              "if (response.user) {",
+              "    pm.collectionVariables.set(\"userId2\", response.user.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"name\": \"Postman Test Item Updated\",\r\n    \"location\": \"Library Floor 2\",\r\n    \"email\": \"test@binus.ac.id\",\r\n    \"status\": \"FOUND\",\r\n    \"description\": \"Testing PUT request\",\r\n    \"categoryId\": 7\r\n}",
+          "raw": "{\r\n    \"email\": \"last2@last.com\",\r\n    \"password\": \"password1234\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -72,7 +187,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/api/items/22",
+          "raw": "http://localhost:3000/api/auth/login",
           "protocol": "http",
           "host": [
             "localhost"
@@ -80,47 +195,138 @@
           "port": "3000",
           "path": [
             "api",
-            "items",
-            "22"
+            "auth",
+            "login"
           ]
         }
       },
       "response": []
     },
     {
-      "name": "delete",
+      "name": "negative update",
       "request": {
-        "method": "DELETE",
+        "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:3000/api/items/8",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "items",
-            "8"
-          ]
+          "raw": ""
         }
       },
       "response": []
     },
     {
-      "name": "negative invalid category",
+      "name": "negative delete",
       "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "negative no token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "negative invalid token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "negative rate limit",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "negative image file",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.data?.id) {",
+              "    pm.collectionVariables.set(\"itemId\", response.data.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [],
         "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"name\": \"Invalid Category Test\",\r\n    \"location\": \"Library\",\r\n    \"email\": \"test@binus.ac.id\",\r\n    \"status\": \"LOST\",\r\n    \"description\": \"Testing invalid foreign key\",\r\n    \"categoryId\": 999\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "status",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "categoryId",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [
+                "/C:/Users/LENOVO/Pictures/Camera Roll/year 1/1.jpg"
+              ]
             }
-          }
+          ]
         },
         "url": {
           "raw": "http://localhost:3000/api/items",
@@ -138,12 +344,75 @@
       "response": []
     },
     {
-      "name": "negaative not found",
+      "name": "negative image size",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
       "request": {
-        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
         "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "status",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "categoryId",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [
+                "/C:/Users/LENOVO/Pictures/Camera Roll/year 1/1.jpg"
+              ]
+            }
+          ]
+        },
         "url": {
-          "raw": "http://localhost:3000/api/items/100000000000",
+          "raw": "http://localhost:3000/api/items",
           "protocol": "http",
           "host": [
             "localhost"
@@ -151,12 +420,37 @@
           "port": "3000",
           "path": [
             "api",
-            "items",
-            "100000000000"
+            "items"
           ]
         }
       },
       "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_03hk",
+      "secret": true
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "itemId",
+      "value": ""
+    },
+    {
+      "key": "tokenUser2",
+      "value": ""
+    },
+    {
+      "key": "userId2",
+      "value": ""
     }
   ]
 }
