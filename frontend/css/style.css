@@ -1,0 +1,106 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5fa;
+    color: #222;
+    padding: 30px;
+}
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+header h1 {
+    color: #2F84BA;
+    font-size: 32px;
+}
+header p {
+    color: #b44d4d;
+    margin-top: 8px;
+}
+main {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+.form-section,
+.list-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+h2 {
+    margin-bottom: 20px;
+    color: #2F84BA;
+}
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 15px;
+    margin-top: 12px;
+    cursor: pointer;
+    background: #2F84BA;
+    color: white;
+}
+button:hover {
+    opacity: 0.85;
+}
+.error {
+    color: red;
+    font-size: 13px;
+    margin-top: 10px;
+}
+#itemCount {
+    margin: 15px 0;
+    color: #000000;
+}
+.item-card {
+    background: #fafaff;
+    border: 1px solid #e5e3f3;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+.item-card h3 {
+    color: #2F84BA;
+    margin-bottom: 8px;
+}
+.item-card p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+.delete-btn {
+    background: #dc4545;
+    margin-left: 5px;
+}
+@media (max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+    body {
+        padding: 15px;
+    }
+}

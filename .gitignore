@@ -1,0 +1,11 @@
+node_modules/
+generated/
+.env
+
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+uploads/*
+!uploads/.gitkeep
